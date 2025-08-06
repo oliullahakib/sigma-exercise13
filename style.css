@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 .container{
-    background-color: black;
+   
     color: white;
 }
 .card, .content, .content-bottom{
@@ -13,6 +13,8 @@
 .card{
     align-items: flex-start;
     gap: .5rem;
+     background-color: black;
+     margin-top: .5rem;
     
 }
 .thumbnail{

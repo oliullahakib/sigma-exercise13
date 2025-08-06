@@ -14,7 +14,7 @@ function dynamicCard(title, cName, views, monthsOld, duration, thumbnail) {
     if (vlength.innerText.length === 2) {
         vlength.innerHTML = `${duration}:00`
     }
-   
+
     imgDiv.append(vlength);
     cardDiv.append(imgDiv);
     // content div
@@ -26,21 +26,25 @@ function dynamicCard(title, cName, views, monthsOld, duration, thumbnail) {
     let contentBottomDiv = document.createElement('div');
     contentBottomDiv.classList.add('content-bottom');
     // channel name
-   let chName = document.createElement('p');
-   chName.innerHTML = `${cName}`;
-   contentBottomDiv.append(chName);
-   let ul = document.createElement('ul');
-   if (views/1000 >= 1) {
-    views = views / 1000;
-    views = `${views}k`
-   }
-   ul.innerHTML = `
+    let chName = document.createElement('p');
+    chName.innerHTML = `${cName}`;
+    contentBottomDiv.append(chName);
+    let ul = document.createElement('ul');
+    if (views / 1000000 >= 1) {
+        views = views / 1000000;
+        views = `${views}M`
+    }
+    else if (views / 1000 >= 1) {
+        views = views / 1000;
+        views = `${views}k`
+    }
+    ul.innerHTML = `
    <li> ${views} views</li>
    <li> ${monthsOld}</li>
    `
-   contentBottomDiv.append(ul)
-   contentDiv.append(contentBottomDiv);
-    
+    contentBottomDiv.append(ul)
+    contentDiv.append(contentBottomDiv);
+
 }
 let title = "Installing VS Code & How Website Word | Sigma Web Development Course - Tutorial #1";
 let cName = " CodeWithHarry";
@@ -48,5 +52,8 @@ let views = 732000;
 let monthsOld = "7 months ago";
 let duration = '31:30';
 let thumbnail = "./thumbnail.avif";
-dynamicCard(title, cName,views, monthsOld, duration, thumbnail)
+dynamicCard(title, cName, views, monthsOld, duration, thumbnail)
 console.log('hello')
+
+dynamicCard("introduction of javaScript | Sigma Web Development Course - Tutorial #2", " CoderHarry", 4500000, '4 months ago', '25:30', "./thumbnail.avif")
+console.log('hello2')
