@@ -49,6 +49,17 @@
     display: flex;
     gap: 1.5rem;
 }
+ #btn{
+    width: 5rem;
+    height: 2rem;
+    background-color: brown;
+    color: white;
+    display: block;
+    margin: 1rem auto;
+    border: none;
+    border-radius: .5rem;
+    cursor: pointer;
+}
 
 @media (max-width : 576px) {
     body{
